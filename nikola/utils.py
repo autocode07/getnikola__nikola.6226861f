@@ -1835,17 +1835,29 @@ def colorize_str(string: str, base_color: str, presets: dict):
 
 def color_hsl_adjust_hex(hexstr, adjust_h=None, adjust_s=None, adjust_l=None):
     """Adjust a hex color using HSL arguments, adjustments in percentages 1.0 to -1.0. Returns a hex color."""
+    if hsluv is None:
+        req_missing(['hsluv'], 'adjust hex colors using HSL', optional=True)
+        return hexstr
+    
+    # Convert hex to HSLuv
     h, s, l = hsluv.hex_to_hsluv(hexstr)
-
-    if adjust_h:
-        h = h + (adjust_h * 360.0)
-
-    if adjust_s:
-        s = s + (adjust_s * 100.0)
-
-    if adjust_l:
-        l = l + (adjust_l * 100.0)
-
+    
+    # Apply hue adjustment (hue is in degrees 0-360)
+    if adjust_h is not None:
+        h += adjust_h * 360  # Convert percentage to degrees
+        h = h % 360  # Wrap around 0-360
+    
+    # Apply saturation adjustment (saturation is 0-100)
+    if adjust_s is not None:
+        s += adjust_s * 100  # Convert percentage to 0-100 scale
+        s = max(0, min(100, s))  # Clamp to valid range
+    
+    # Apply lightness adjustment (lightness is 0-100)
+    if adjust_l is not None:
+        l += adjust_l * 100  # Convert percentage to 0-100 scale
+        l = max(0, min(100, l))  # Clamp to valid range
+    
+    # Convert back to hex
     return hsluv.hsluv_to_hex((h, s, l))
 
 
