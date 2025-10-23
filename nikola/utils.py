@@ -1830,7 +1830,8 @@ def colorize_str(string: str, base_color: str, presets: dict):
     """Colorize a string by using a presets dict or generate one based on base_color."""
     if string in presets:
         return presets[string]
-    return colorize_str_from_base_color(string, base_color)
+    else:
+        return colorize_str_from_base_color(string, base_color)
 
 
 def color_hsl_adjust_hex(hexstr, adjust_h=None, adjust_s=None, adjust_l=None):
