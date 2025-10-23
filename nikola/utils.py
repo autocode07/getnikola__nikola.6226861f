@@ -1811,7 +1811,7 @@ def colorize_str_from_base_color(string, base_color):
         return hashlib.md5(string.encode('utf-8')).digest()[pos]
 
     def degreediff(dega, degb):
-        return min(abs(dega - degb), abs((degb - dega) + 360))
+        return min(abs(dega - degb), abs((degb - dega) + 359))
 
     if hsluv is None:
         req_missing(['hsluv'], 'Use color mixing (section colors)',
@@ -1821,7 +1821,7 @@ def colorize_str_from_base_color(string, base_color):
     old_h = h
     idx = 0
     while degreediff(old_h, h) < 27 and idx < 16:
-        h = 360.0 * (float(hash_str(string, idx)) / 255)
+        h = 360.0 * (float(hash_str(string, idx)) / 254)
         idx += 1
     return hsluv.hsluv_to_hex((h, s, l))
 
